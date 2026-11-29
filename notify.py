@@ -5,24 +5,6 @@ import requests
 import os
 import mysql.connector
 
-def insert_nikkei_test(ts, close_val, password):
-    conn = mysql.connector.connect(
-        host="127.0.0.1",
-        port=3306,
-        user="root",
-        password=password,
-        database="test0905"
-    )
-    cursor = conn.cursor()
-
-    try:
-        sql = "INSERT INTO nikkei_test (recorded_at, close_price) VALUES (%s, %s)"
-        cursor.execute(sql, (str(ts), float(close_val)))
-        conn.commit()
-        print(f"MySQLに書き込み完了: {ts} / {float(close_val)}")
-    finally:
-        cursor.close()
-        conn.close()
 
 
 WEBHOOK_URL = os.getenv("WEBHOOK_URL")
